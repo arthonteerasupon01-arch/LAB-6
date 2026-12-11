@@ -15,19 +15,20 @@
     h1 { margin: 0 0 6px; font-size: 1.15rem; }
     p { margin: 4px 0; }
     .powered { color: #ffe28b; }
+    .scared { color: #ff6b6b; }
   </style>
 </head>
 <body>
   <header class="hud">
-    <h1>แมว AR กับการ์ดไอเท็ม</h1>
-    <!-- app.js ใช้ id ทั้งสามด้านล่างเพื่ออัปเดตสถานะการ์ดและข้อความบนจอ -->
-    <p>แมว <b id="cat-status">ยังไม่พบ</b> · ไอเท็ม <b id="item-status">ยังไม่พบ</b></p>
+    <h1>แมว AR กับการ์ดปลาและหมา</h1>
+    <!-- app.js ใช้ id ด้านล่างเพื่ออัปเดตสถานะการ์ดและข้อความบนจอ -->
+    <p>แมว <b id="cat-status">ยังไม่พบ</b> · ปลา <b id="item-status">ยังไม่พบ</b> · หมา <b id="dog-status">ยังไม่พบ</b></p>
     <p id="message" role="status" aria-live="polite">กำลังเปิดกล้อง…</p>
   </header>
 
-  <!-- imageTargetSrc ชี้ไปที่ไฟล์ .mind ที่คอมไพล์ภาพทั้งสองใบไว้ด้วยกัน
-       maxTrack: 2 ให้ MindAR ติดตามสองใบพร้อมกันได้ ส่วนเงื่อนไขให้พลังอยู่ใน app.js -->
-  <a-scene mindar-image="imageTargetSrc: assets/cat-and-item.mind; maxTrack: 2"
+  <!-- imageTargetSrc ชี้ไปที่ไฟล์ .mind ที่คอมไพล์ภาพทั้งสามใบไว้ด้วยกัน
+       maxTrack: 3 ให้ MindAR ติดตามสามใบพร้อมกันได้ ส่วนเงื่อนไขอยู่ใน app.js -->
+  <a-scene mindar-image="imageTargetSrc: assets/cat-and-item-and-dog.mind; maxTrack: 3"
            color-space="sRGB" renderer="colorManagement: true"
            vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
     <!-- เตรียมไฟล์โมเดล GLB ไว้ให้ a-gltf-model เรียกผ่าน src="#cat-model" -->
@@ -60,6 +61,13 @@
     <a-entity id="item-target" mindar-image-target="targetIndex: 1">
       <a-sphere radius="0.12" position="0 0 0.12"
                 material="shader: flat; color: #ffb547"></a-sphere>
+    </a-entity>
+
+    <!-- targetIndex: 2 คือภาพที่สาม วงกลมสีแดงช่วยให้เห็นว่าระบบจับการ์ดหมาได้แล้ว
+         app.js ฟังเหตุการณ์ของการ์ดใบนี้ผ่าน id="dog-target" -->
+    <a-entity id="dog-target" mindar-image-target="targetIndex: 2">
+      <a-sphere radius="0.12" position="0 0 0.12"
+                material="shader: flat; color: #ff4d4f"></a-sphere>
     </a-entity>
   </a-scene>
   <!-- โหลดหลังประกาศองค์ประกอบทั้งหมด app.js จึงหา id ได้และเชื่อมเหตุการณ์กับเงื่อนไข TODO -->
