@@ -55,11 +55,11 @@
       </a-entity>
     </a-entity>
 
-    <!-- targetIndex: 1 คือภาพที่สอง เพชรช่วยให้เห็นว่าระบบจับการ์ดปลาได้แล้ว
+    <!-- targetIndex: 1 คือภาพที่สอง วงกลมช่วยให้เห็นว่าระบบจับการ์ดปลาได้แล้ว
          app.js ฟังเหตุการณ์ของการ์ดใบนี้ผ่าน id="item-target" -->
     <a-entity id="item-target" mindar-image-target="targetIndex: 1">
-      <a-octahedron radius="0.12" position="0 0 0.12"
-                    material="shader: flat; color: #ffb547"></a-octahedron>
+      <a-sphere radius="0.12" position="0 0 0.12"
+                material="shader: flat; color: #ffb547"></a-sphere>
     </a-entity>
   </a-scene>
   <!-- โหลดหลังประกาศองค์ประกอบทั้งหมด app.js จึงหา id ได้และเชื่อมเหตุการณ์กับเงื่อนไข TODO -->
